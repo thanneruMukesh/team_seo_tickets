@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="~Alpha Dev's~ Document & PDF to HTML converter lets you convert documents and PDFs into clean, responsive HTML instantly. Fast, easy to use, and suitable for web projects.">
+    <meta property="og:title" content="~Alpha Dev's~ Document & PDF to HTML">
+    <meta property="og:description"
+        content="Alpha Dev's Document & PDF to HTML converter makes it easy to convert documents and PDFs into clean, responsive HTML quickly and efficiently.">
+    <meta property="og:image" content="https://vinoth-elito.github.io/datatable/images/og-image.webp">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:url" content="https://docstohtml.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1e1e">
+    <meta name="msapplication-TileColor" content="#1e1e1e">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="keywords" content="sliders, responsive sliders, alpha sliders, web components">
+    <meta name="author" content="Alpha Dev's">
+    <title>Team accomplish dubai Document & PDF to HTML Converter</title>
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="https://vinoth-elito.github.io/datatable/favicon_io/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="https://vinoth-elito.github.io/datatable/favicon_io/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16"
+        href="https://vinoth-elito.github.io/datatable/favicon_io/favicon-16x16.png">
+    <link rel="shortcut icon" href="https://vinoth-elito.github.io/datatable/favicon_io/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <link rel="stylesheet" href="teamSeoFile.css">
+</head>
+<body data-theme="dark">
+    <div class="wrap">
+        <header class="top">
+            <div class="brand">
+                <div class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" stroke="#1C1A14"
+                            stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M14 4v5h5" stroke="#1C1A14" stroke-width="1.6" stroke-linejoin="round" />
+                        <path d="M8 13h8M8 16.5h5" stroke="#1C1A14" stroke-width="1.6" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div>
+                    <h1><span class="team-dev">~Team accomplish dubai~</span> Docs pdf to HTML</h1>
+                    <p class="sub">Turn a PDF, Word doc, or anything you paste into clean HTML with your own classes.
+                        Everything
+                        stays right in your browser.</p>
+                </div>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <svg id="themeIcon" viewBox="0 0 24 24" fill="none" width="14" height="14"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                        d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"
+                        stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+                <span id="themeLabel">Light mode</span>
+            </button>
+        </header>
+        <div class="step"><span class="step-num">1</span><span class="step-title">Get content in</span></div>
+        <div class="panel">
+            <div class="tabs">
+                <button class="tab active" id="tabUpload">Upload .docx</button>
+                <button class="tab" id="tabPdf">Upload PDF</button>
+                <button class="tab" id="tabPaste">Paste content</button>
+            </div>
+            <div class="tabpage active" id="pageUpload">
+                <label class="drop" id="dropZone">
+                    <input type="file" id="fileInput" accept=".docx">
+                    <div class="drop-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15V4M12 4l-4 4M12 4l4 4" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></div>
+                    <p class="fname" id="fileName">Click to choose a .docx file, or drag it here</p>
+                    <p class="hint">Only .docx files are supported</p>
+                </label>
+            </div>
+            <div class="tabpage" id="pagePdf">
+                <label class="drop" id="dropZonePdf">
+                    <input type="file" id="fileInputPdf" accept=".pdf">
+                    <div class="drop-icon"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 15V4M12 4l-4 4M12 4l4 4" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg></div>
+                    <p class="fname" id="fileNamePdf">Click to choose a .pdf file, or drag it here</p>
+                    <p class="hint">Text-based PDFs only — scanned/image PDFs have no extractable text</p>
+                </label>
+            </div>
+            <div class="tabpage" id="pagePaste">
+                <div class="pasteBox" id="pasteBox" contenteditable="true"></div>
+                <p class="hint" style="margin-top:10px; color:var(--ink-faint); font-size:12px;">Copy content in Word,
+                    Google
+                    Docs, or a PDF viewer, click the box above, then paste.</p>
+            </div>
+            <p class="status" id="status"></p>
+        </div>
+        <div class="step"><span class="step-num">2</span><span class="step-title">Assign classes</span></div>
+        <div class="panel">
+            <div class="class-grid">
+                <div class="field wrapper-field"><label>wrapper div (whole output gets wrapped in this)</label><input
+                        type="text" id="cls-wrapper" placeholder="e.g. seo-content"></div>
+                <div class="field"><label>h1</label><input type="text" id="cls-h1" placeholder="page-title"></div>
+                <div class="field"><label>h2</label><input type="text" id="cls-h2" placeholder="section-title"></div>
+                <div class="field"><label>h3</label><input type="text" id="cls-h3" placeholder="sub-title"></div>
+                <div class="field"><label>p</label><input type="text" id="cls-p" placeholder="body-text"></div>
+                <div class="field"><label>ul</label><input type="text" id="cls-ul" placeholder="bullet-list"></div>
+                <div class="field"><label>ol</label><input type="text" id="cls-ol" placeholder="numbered-list"></div>
+                <div class="field"><label>li</label><input type="text" id="cls-li" placeholder="list-item"></div>
+                <div class="field"><label>a</label><input type="text" id="cls-a" placeholder="inline-link"></div>
+                <div class="field"><label>table</label><input type="text" id="cls-table" placeholder="data-table"></div>
+            </div>
+            <div class="struct-box" id="structBox">
+                <label
+                    style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
+                    <input type="checkbox" id="struct-on" checked
+                        style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
+                    Accordion structure — intro block with h1 + hr, then each h2 becomes an accordion item (<code
+                        style="font-family:var(--font-mono); font-size:12px;">li &gt; div &gt; h2</code> + <code
+                        style="font-family:var(--font-mono); font-size:12px;">div.panel</code>)
+                </label>
+                <div class="class-grid">
+                    <div class="field struct"><label>outer wrapper (if wrapper above is empty)</label><input type="text"
+                            id="st-wrapper" value="accSecParen"></div>
+                    <div class="field struct"><label>intro block div</label><input type="text" id="st-header"
+                            value="acc_header_sec bg_white"></div>
+                    <div class="field struct"><label>intro h1</label><input type="text" id="st-h1"
+                            value="acc-mt0 head_intro_font"></div>
+                    <div class="field struct"><label>hr after h1 (empty = no hr)</label><input type="text" id="st-hr"
+                            value="heading_hr"></div>
+                    <div class="field struct"><label>accordion ul</label><input type="text" id="st-ul" value="brdr_ul">
+                    </div>
+                    <div class="field struct"><label>h2 holder div</label><input type="text" id="st-toggle"
+                            value="ddl_tok"></div>
+                    <div class="field struct"><label>first h2</label><input type="text" id="st-h2-first"
+                            value="cric_360_head_text"></div>
+                    <div class="field struct"><label>other h2s</label><input type="text" id="st-h2"
+                            value="cric_360_accdn_title">
+                    </div>
+                    <div class="field struct"><label>panel div</label><input type="text" id="st-panel" value="panel">
+                    </div>
+                </div>
+                <p class="hint" style="margin:10px 0 0; color:var(--ink-faint); font-size:12px;">In this mode h4–h6
+                    become
+                    <code>&lt;strong&gt;</code>, and in a FAQ section (h2 containing "FAQ" or "Frequently Asked") h3s
+                    and short
+                    question lines ending in "?" become <code>&lt;strong&gt;</code>.
+                </p>
+            </div>
+            <div class="actions">
+                <button class="act btn-primary" id="convertBtn" disabled>Convert</button>
+                <button class="act btn-secondary" id="resetBtn">Clear all classes</button>
+            </div>
+            <label
+                style="display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
+                <input type="checkbox" id="cls-laravel-links" checked
+                    style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
+                Convert links to Laravel <code
+                    style="font-family:var(--font-mono); background:var(--paper); padding:1px 5px; border-radius:4px; font-size:12px;">{{ url('/path') }}</code>
+                — uncheck to keep full <code
+                    style="font-family:var(--font-mono); background:var(--paper); padding:1px 5px; border-radius:4px; font-size:12px;">https://domain/path</code>
+                links instead
+            </label>
+        </div>
+        <div id="outputStep" style="display:none;">
+            <div class="step"><span class="step-num">3</span><span class="step-title">Result</span></div>
+            <div class="panel">
+                <div class="cols">
+                    <div>
+                        <div class="out-head">
+                            <span>html output</span>
+                            <button class="act btn-secondary" id="copyBtn">Copy HTML</button>
+                        </div>
+                        <textarea id="htmlOut" spellcheck="false"></textarea>
+                    </div>
+                    <div>
+                        <div class="out-head">
+                            <span>preview</span>
+                            <button class="act btn-secondary" id="downloadBtn">Download .html</button>
+                        </div>
+                        <div class="preview" id="previewOut"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="teamSeoFile.js"></script>
+</body>
+</html>
