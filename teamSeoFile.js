@@ -166,6 +166,11 @@ const structBox = document.getElementById('structBox');
 function syncStructBox() { structBox.classList.toggle('off', !structOn.checked); }
 structOn.addEventListener('change', syncStructBox);
 syncStructBox();
+const classesOn = document.getElementById('classes-on');
+const classGrid = document.querySelector('.panel > .class-grid');
+function syncClassGrid() { classGrid.classList.toggle('off', !classesOn.checked); }
+classesOn.addEventListener('change', syncClassGrid);
+syncClassGrid();
 convertBtn.addEventListener('click', () => {
     if (activeSource === 'upload') {
         convertFromDocx();
@@ -506,6 +511,8 @@ function unwrapEmptyElements(root) {
     }
 }
 function applyClasses(html) {
+    if (!classesOn.checked) return html;
+
     const map = {
         h1: document.getElementById('cls-h1').value.trim(),
         h2: document.getElementById('cls-h2').value.trim(),
@@ -616,7 +623,7 @@ function buildAccordionStructure(html) {
     return out.innerHTML;
 }
 function wrapOutput(html) {
-    let wrapperClass = document.getElementById('cls-wrapper').value.trim();
+    let wrapperClass = classesOn.checked ? document.getElementById('cls-wrapper').value.trim() : '';
     if (!wrapperClass && structOn.checked) wrapperClass = stVal('st-wrapper');
     const wrapper = document.createElement('div');
     if (wrapperClass) wrapper.className = wrapperClass;

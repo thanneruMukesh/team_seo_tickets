@@ -311,6 +311,11 @@
      gap: 10px;
  }
 
+ .class-grid.off {
+     opacity: .45;
+     pointer-events: none;
+ }
+
  .field {
      display: flex;
      flex-direction: column;

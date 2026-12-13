@@ -112,9 +112,15 @@
         </div>
         <div class="step"><span class="step-num">2</span><span class="step-title">Assign classes</span></div>
         <div class="panel">
+            <label
+                style="display:flex; align-items:center; gap:8px; margin-bottom:12px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
+                <input type="checkbox" id="classes-on" checked
+                    style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
+                <p>Footer page Structure (AboutUs,Terms & Conditions, Privacy Policy etc.)</p>
+            </label>
             <div class="class-grid">
                 <div class="field wrapper-field"><label>wrapper div (whole output gets wrapped in this)</label><input
-                        type="text" id="cls-wrapper" placeholder="e.g. seo-content"></div>
+                        type="text" id="cls-wrapper" value="seoContent_mainParent"></div>
                 <div class="field"><label>h1</label><input type="text" id="cls-h1" placeholder="page-title"></div>
                 <div class="field"><label>h2</label><input type="text" id="cls-h2" placeholder="section-title"></div>
                 <div class="field"><label>h3</label><input type="text" id="cls-h3" placeholder="sub-title"></div>
@@ -128,12 +134,13 @@
             <div class="struct-box" id="structBox">
                 <label
                     style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-soft); cursor:pointer;">
-                    <input type="checkbox" id="struct-on" checked
+                    <input type="checkbox" id="struct-on"
                         style="width:16px; height:16px; accent-color:var(--accent); cursor:pointer;">
-                    Accordion structure — intro block with h1 + hr, then each h2 becomes an accordion item (<code
-                        style="font-family:var(--font-mono); font-size:12px;">li &gt; div &gt; h2</code> + <code
-                        style="font-family:var(--font-mono); font-size:12px;">div.panel</code>)
-                </label>
+                        <p>Accordion structure — intro block with h1 + hr, then each h2 becomes an accordion item (<code
+                            style="font-family:var(--font-mono); font-size:12px;">li &gt; div &gt; h2</code> + <code
+                            style="font-family:var(--font-mono); font-size:12px;">div.panel</code>)
+                        </p>
+                    </label>
                 <div class="class-grid">
                     <div class="field struct"><label>outer wrapper (if wrapper above is empty)</label><input type="text"
                             id="st-wrapper" value="accSecParen"></div>
