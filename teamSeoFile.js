@@ -64,6 +64,16 @@ function setStatus(msg, cls) {
     statusEl.innerHTML = '<span class="dot"></span><span>' + msg + '</span>';
     statusEl.className = 'status' + (cls ? ' ' + cls : '');
 }
+const historyComponent = document.getElementById('conversionHistory');
+historyComponent.addEventListener('history-error', event => setStatus(event.detail.message, 'err'));
+historyComponent.addEventListener('history-load', event => {
+    baseFileName = event.detail.name;
+    htmlOut.value = event.detail.html;
+    previewOut.innerHTML = event.detail.html;
+    outputStep.style.display = 'block';
+    setStatus('Loaded conversion from ' + event.detail.date + '.', 'ok');
+    outputStep.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 const savedTheme = localStorage.getItem('markup-theme') || 'dark';
 document.body.setAttribute('data-theme', savedTheme);
 themeLabel.textContent = savedTheme === 'dark' ? 'Light mode' : 'Dark mode';
@@ -183,6 +193,7 @@ convertBtn.addEventListener('click', () => {
 function convertFromDocx() {
     if (!docxArrayBuffer) return;
     setStatus('Converting…', '');
+    const historySource = { name: baseFileName, source: fileName.textContent };
     const styleMap = [
         "p[style-name='Heading 1'] => h1:fresh",
         "p[style-name='Heading 2'] => h2:fresh",
@@ -197,7 +208,7 @@ function convertFromDocx() {
         .then(result => {
             finishConvert(result.value, result.messages.length
                 ? 'Converted with ' + result.messages.length + ' notice(s) from the converter.'
-                : 'Converted successfully.');
+                : 'Converted successfully.', historySource);
         })
         .catch(err => {
             setStatus('Conversion failed: ' + err.message, 'err');
@@ -205,6 +216,7 @@ function convertFromDocx() {
 }
 async function convertFromPdf() {
     if (!pdfArrayBuffer) return;
+    const historySource = { name: baseFileName, source: fileNamePdf.textContent };
     setStatus('Loading PDF engine…', '');
     try {
         await ensurePdfJs();
@@ -247,7 +259,8 @@ async function convertFromPdf() {
         });
         finishConvert(
             container.innerHTML,
-            'Extracted text from ' + pdf.numPages + ' page(s). PDFs don\'t carry heading styles, so lines that should be headings will need the literal <h1>/<h2> text marker, or adjust them manually after.'
+            'Extracted text from ' + pdf.numPages + ' page(s). PDFs don\'t carry heading styles, so lines that should be headings will need the literal <h1>/<h2> text marker, or adjust them manually after.',
+            historySource
         );
     } catch (err) {
         setStatus('PDF extraction failed: ' + err.message, 'err');
@@ -268,9 +281,9 @@ function mergeLinesIntoParagraphs(lines) {
 }
 function convertFromPaste() {
     setStatus('Converting…', '');
-    finishConvert(pasteBox.innerHTML, 'Converted successfully.');
+    finishConvert(pasteBox.innerHTML, 'Converted successfully.', { name: 'output', source: 'Pasted content' });
 }
-function finishConvert(rawHtml, statusMsg) {
+function finishConvert(rawHtml, statusMsg, historySource) {
     const cleaned = cleanupHtml(rawHtml);
     const classed = applyClasses(cleaned);
     const structured = structOn.checked ? buildAccordionStructure(classed) : classed;
@@ -278,7 +291,9 @@ function finishConvert(rawHtml, statusMsg) {
     previewOut.innerHTML = wrapped.innerHTML;
     htmlOut.value = prettyPrint(wrapped, 0);
     outputStep.style.display = 'block';
-    setStatus(statusMsg, 'ok');
+    if (historyComponent.save(htmlOut.value, historySource)) {
+        setStatus(statusMsg, 'ok');
+    }
 }
 function cleanupHtml(html) {
     const container = document.createElement('div');
