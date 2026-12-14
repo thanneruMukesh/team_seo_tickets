@@ -61,6 +61,10 @@ class ConversionHistory extends HTMLElement {
                 conversion-history .history-list {
                     display: grid;
                     gap: 8px;
+                    min-height: 120px;
+                    max-height: 190px;
+                    overflow-y: auto;
+                    padding-right: 6px;
                 }
                 conversion-history .history-item {
                     background: var(--paper);
